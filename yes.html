@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>You Said Yes 💕</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+  <!-- BOX 1 -->
+  <div class="box pink">
+    <h2>✨💖</h2>
+    <h1>🎉 You Said Yes! 🎉</h1>
+    <img src="images/img3.gif" class="main-gif">
+    <p>
+      Happy Bears <br>
+      Distance is only a detail — my feelings stay constant.
+    </p>
+  </div>
+
+  <!-- BOX 2 -->
+  <div class="box lavender">
+  <div class="mailbox" onclick="openLetter()">
+    <div class="mail-top"></div>
+    <div class="mail-body">
+      💌 Click to open your letter 💌
+    </div>
+  </div>
+
+  <div class="letter" id="letter">
+    <p><i>
+      Hey Azhagi 🩵🍭,<br><br>
+      We may be in different places, but you are never far from my thoughts.<br><br>
+      Every video call, every goodnight message, and every countdown to the moment we meet again gives me strength.<br><br>
+      You have a way of making the distance feel lighter.<br><br>
+      So today, and every day after, I want to ask — will you be my Valentine?<br><br>
+      With all my heart,<br>
+      Tamilvanan🎁
+    </i></p>
+  </div>
+</div>
+
+
+  <!-- BOX 3 -->
+  <div class="box mint">
+  <h2 class="memory-title">
+    Our Memories Together 📸
+  </h2>
+
+  <p class="memory-sub">
+    Click on each photo to reveal our moments—near or far!
+  </p>
+
+  <div class="gallery">
+  <div class="photo-card" onclick="revealPhoto(this,1)">
+    <span class="overlay">💖 Tap to reveal</span>
+  </div>
+  <div class="photo-card" onclick="revealPhoto(this,2)">
+    <span class="overlay">✨ Tap to reveal</span>
+  </div>
+  <div class="photo-card" onclick="revealPhoto(this,3)">
+    <span class="overlay">🧿 Tap to reveal</span>
+  </div>
+  <div class="photo-card" onclick="revealPhoto(this,4)">
+    <span class="overlay">💕 Tap to reveal</span>
+  </div>
+  <div class="photo-card" onclick="revealPhoto(this,5)">
+    <span class="overlay">📸 Tap to reveal</span>
+  </div>
+
+  <!-- 6th box = VIDEO -->
+  <div class="photo-card" onclick="playVideo(this)">
+    <span class="overlay">🎥 Tap to play</span>
+  </div>
+</div>
+
+
+
+<!-- POPUP -->
+<div class="popup" id="popup" onclick="closePopup()">
+  <img src="images/butterfly.gif" class="butterfly">
+  <img id="popupImg">
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+<!-- FULL PAGE VIDEO OVERLAY -->
+<div class="video-overlay" id="videoOverlay" onclick="closeVideo()">
+  <video controls id="fullVideo">
+    <source src="images/memory-video.mp4" type="video/mp4">
+  </video>
+</div>

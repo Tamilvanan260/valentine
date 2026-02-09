@@ -1,0 +1,93 @@
+// -------------------- FLOATING HEARTS --------------------
+const colors = ["💖","💙","💛","💚","💜","💕","❤️"];
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = colors[Math.floor(Math.random() * colors.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+  heart.style.fontSize = 16 + Math.random() * 20 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+}
+
+setInterval(createHeart, 300);
+
+// -------------------- YES REDIRECT --------------------
+function goYes() {
+  window.location.href = "yes.html";
+}
+
+// -------------------- NO BUTTON ESCAPE (FULL SCREEN) --------------------
+const noBtn = document.getElementById("noBtn");
+
+if (noBtn) {
+  noBtn.addEventListener("mouseenter", moveNoSlow);
+
+  function moveNoSlow() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.transition = "all 0.6s ease"; // 👈 slow
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+}
+
+
+// -------------------- LETTER OPEN --------------------
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+// -------------------- GALLERY --------------------
+function openPhoto(num) {
+  const popup = document.getElementById("popup");
+  const img = document.getElementById("popupImg");
+  const butterfly = document.querySelector(".butterfly");
+
+  popup.style.display = "flex";
+  butterfly.style.display = "block";
+  img.style.display = "none";
+
+  setTimeout(() => {
+    butterfly.style.display = "none";
+    img.src = `images/photo${num}.jpg.jpeg`;
+    img.style.display = "block";
+  }, 1500);
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+// -------------------- MEMORY REVEAL (BUTTERFLY → PHOTO SAME PLACE) --------------------
+function revealPhoto(card, num) {
+  card.innerHTML = `<img src="images/photo${num}.jpg.jpeg">`;
+}
+
+
+function playVideo() {
+  const overlay = document.getElementById("videoOverlay");
+  const video = document.getElementById("fullVideo");
+
+  overlay.style.display = "flex";
+  video.currentTime = 0;
+  video.play(); // 👈 ONLY here play
+}
+
+function closeVideo() {
+  const overlay = document.getElementById("videoOverlay");
+  const video = document.getElementById("fullVideo");
+
+  video.pause();
+  video.currentTime = 1;
+  overlay.style.display = "none";
+}
