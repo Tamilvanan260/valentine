@@ -27,19 +27,59 @@ function goYes() {
 // -------------------- NO BUTTON ESCAPE (FULL SCREEN) --------------------
 const noBtn = document.getElementById("noBtn");
 
-if (noBtn) {
-  noBtn.addEventListener("mouseenter", moveNoSlow);
+const messages = [
+  "Are you sure? 🥺",
+  "Think again cutie 💕",
+  "My heart will cry 😭",
+  "Don't break my heart 💔",
+  "Last chance 😢",
+  "Pleaseeee 🥹",
+  "Okay fine... but I'll still love you 😌",
+  "You can't escape 😈",
+  "System error... Try YES 😏",
+  "Only YES works here 💖"
+];
 
-  function moveNoSlow() {
+let count = 0;
+
+if (noBtn) {
+
+  // 👉 REMOVE mouseenter (important)
+  // Only move when CLICK
+
+  noBtn.addEventListener("click", function () {
+
+    // Change text
+    noBtn.innerText = messages[count % messages.length];
+
+    // Move randomly
     const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
     const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
 
     noBtn.style.position = "fixed";
-    noBtn.style.transition = "all 0.6s ease"; // 👈 slow
+    noBtn.style.transition = "all 0.6s ease";
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
-  }
+
+    count++;
+
+    if (count > 8) {
+      noBtn.style.transform = "scale(0.7)";
+      noBtn.style.opacity = "0.6";
+    }
+
+     if (count > 12) {
+      noBtn.style.display = "none";
+
+      const title = document.querySelector("h1");
+      if (title) {
+        title.innerText = "I knew you would choose YES 😘";
+      }
+    }
+
+  });
 }
+
 
 
 // -------------------- LETTER OPEN --------------------
@@ -91,3 +131,6 @@ function closeVideo() {
   video.currentTime = 1;
   overlay.style.display = "none";
 }
+
+
+
